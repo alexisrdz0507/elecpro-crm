@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consulta el estado de tu proyecto de instalación eléctrica">
+    <meta name="keywords" content="seguimiento, estado de proyecto, instalación eléctrica, tracking">
+    <meta name="author" content="Rodriguez Chavarria Alexis">
+
+    <title>Seguimiento | ElecPro - Instalaciones Eléctricas</title>
+
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans&family=Montserrat&display=swap">
+    <link rel="stylesheet" href="css/seguimiento.css">
+</head>
+
+<body class="bg-gray-50">
+
+<nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <img src="img/logo.png" alt="ElecPro Logo" class="w-10 h-10">
+            <span class="font-bold text-xl text-gray-800">ElecPro</span>
+        </div>
+        <div class="hidden md:flex space-x-8">
+            <a href="index.html" class="hover:text-blue-600 transition">Inicio</a>
+            <a href="servicios.html" class="hover:text-blue-600 transition">Servicios</a>
+            <a href="cotizar.html" class="hover:text-blue-600 transition">Cotizar</a>
+            <a href="seguimiento.html" class="text-blue-600 font-semibold transition">Seguimiento</a>
+            <a href="galeria.html" class="hover:text-blue-600 transition">Galería</a>
+            <a href="contacto.html" class="hover:text-blue-600 transition">Contacto</a>
+        </div>
+        <a href="cotizar.html" class="hidden md:block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">
+            Cotizar ahora
+        </a>
+        <button id="menuBtn" class="md:hidden text-gray-700 text-2xl">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white px-4 pb-4">
+        <a href="index.html" class="block py-2 hover:text-blue-600">Inicio</a>
+        <a href="servicios.html" class="block py-2 hover:text-blue-600">Servicios</a>
+        <a href="cotizar.html" class="block py-2 hover:text-blue-600">Cotizar</a>
+        <a href="seguimiento.html" class="block py-2 text-blue-600 font-semibold">Seguimiento</a>
+        <a href="galeria.html" class="block py-2 hover:text-blue-600">Galería</a>
+        <a href="contacto.html" class="block py-2 hover:text-blue-600">Contacto</a>
+    </div>
+</nav>
+
+<section class="hero-gradient text-white">
+    <div class="container mx-auto px-4 py-16 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold mb-4">Seguimiento de Proyectos</h1>
+        <p class="text-lg text-gray-200">Ingresa tu número de proyecto para conocer el estado de tu instalación</p>
+    </div>
+</section>
+
+<section class="py-12">
+    <div class="container mx-auto px-4 max-w-2xl">
+        <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+            <div class="text-center mb-6">
+                <i class="fas fa-search text-blue-600 text-4xl mb-3"></i>
+                <h2 class="text-2xl font-bold text-gray-800">Busca tu proyecto</h2>
+                <p class="text-gray-600 mt-2">Ingresa el ID que recibiste por correo al solicitar tu cotización</p>
+            </div>
+
+            <form onsubmit="return buscarProyecto(event)">
+                <div class="flex flex-col md:flex-row gap-3">
+                    <input type="text" id="idProyecto" 
+                           class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 transition"
+                           placeholder="Ej: ELEC-20260315-123456">
+                    <button type="submit" 
+                            class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                        <i class="fas fa-search mr-2"></i> Buscar
+                    </button>
+                </div>
+            </form>
+
+            <div id="errorMensaje" class="mt-4 p-3 bg-red-100 text-red-700 rounded-lg text-center hidden"></div>
+        </div>
+
+        <div class="mt-6 bg-blue-50 rounded-xl p-4 text-center">
+            <i class="fas fa-question-circle text-blue-600 mr-2"></i>
+            <span class="text-gray-700">¿No tienes tu número de proyecto?</span>
+            <a href="cotizar.html" class="text-blue-600 font-semibold hover:underline ml-1">Solicita tu cotización aquí</a>
+        </div>
+    </div>
+</section>
+
+<section class="py-6 pb-16">
+    <div class="container mx-auto px-4 max-w-3xl">
+        <div id="resultado" class="hidden"></div>
+    </div>
+</section>
+
+<footer class="bg-gray-800 text-white py-8 mt-12">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fas fa-bolt text-yellow-500 text-xl"></i>
+                    <span class="font-bold text-xl">ElecPro</span>
+                </div>
+                <p class="text-gray-400">Instalaciones eléctricas profesionales para hogares y empresas.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Contacto</h4>
+                <p class="text-gray-400"><i class="fas fa-phone mr-2"></i> (55) 1234-5678</p>
+                <p class="text-gray-400"><i class="fas fa-envelope mr-2"></i> contacto@elecpro.com</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Horario</h4>
+                <p class="text-gray-400">Lunes a Viernes: 8:00 - 18:00</p>
+                <p class="text-gray-400">Sábados: 9:00 - 14:00</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-6 pt-6 text-center text-gray-400">
+            <p>&copy; 2026 ElecPro. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ==================== CONFIGURACIÓN DE SUPABASE ====================
+const SUPABASE_URL = 'https://rixxwwcpkpkpcaxfgxzoj.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_6Rjx27mkUBR4_oFTocRx7Q_oXqvWXbF';
+
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+
+if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+}
+
+const mobileLinks = document.querySelectorAll('#mobileMenu a');
+mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        if (mobileMenu) mobileMenu.classList.add('hidden');
+    });
+});
+
+async function buscarProyecto(event) {
+    event.preventDefault();
+    
+    let idProyecto = document.getElementById('idProyecto').value.trim();
+    let resultadoDiv = document.getElementById('resultado');
+    let errorDiv = document.getElementById('errorMensaje');
+    
+    resultadoDiv.classList.add('hidden');
+    errorDiv.classList.add('hidden');
+    
+    if (!idProyecto) {
+        errorDiv.innerHTML = '<i class="fas fa-exclamation-circle mr-2"></i> Por favor ingresa un número de proyecto';
+        errorDiv.classList.remove('hidden');
+        return false;
+    }
+    
+    resultadoDiv.innerHTML = '<div class="text-center py-8"><i class="fas fa-spinner fa-spin text-3xl text-blue-600"></i><p class="mt-2">Buscando...</p></div>';
+    resultadoDiv.classList.remove('hidden');
+    
+    try {
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/proyectos?proyecto_id=eq.${idProyecto}&select=*,clientes(*)`, {
+            headers: {
+                'apikey': SUPABASE_KEY,
+                'Authorization': `Bearer ${SUPABASE_KEY}`
+            }
+        });
+        
+        const proyectos = await response.json();
+        
+        if (proyectos.length === 0) {
+            errorDiv.innerHTML = '<i class="fas fa-search mr-2"></i> No se encontró ningún proyecto con el ID: ' + idProyecto;
+            errorDiv.classList.remove('hidden');
+            resultadoDiv.classList.add('hidden');
+            return false;
+        }
+        
+        const proyecto = proyectos[0];
+        
+        const tipoClienteMap = {
+            'hogar': '🏠 Hogar / Casa particular',
+            'residencia': '🏘️ Residencia / Fraccionamiento',
+            'empresa': '🏢 Empresa / Local comercial'
+        };
+        
+        const tipoServicioMap = {
+            'nueva': 'Instalación eléctrica nueva',
+            'ampliacion': 'Ampliación / Refuerzo',
+            'mantenimiento': 'Mantenimiento / Reparación',
+            'iluminacion': 'Iluminación LED / Interior',
+            'industrial': 'Instalación industrial / Comercial'
+        };
+        
+        let estatusClass = '';
+        let estatusTexto = '';
+        
+        switch(proyecto.estatus) {
+            case 'Cotización enviada': estatusClass = 'status-cotizacion'; estatusTexto = '📝 Cotización enviada'; break;
+            case 'Visita programada': estatusClass = 'status-pendiente'; estatusTexto = '🔍 Visita programada'; break;
+            case 'Cotización aprobada': estatusClass = 'status-planeacion'; estatusTexto = '✅ Cotización aprobada'; break;
+            case 'En instalación': estatusClass = 'status-instalacion'; estatusTexto = '⚡ En instalación'; break;
+            case 'Finalizado': estatusClass = 'status-finalizado'; estatusTexto = '🎉 Finalizado'; break;
+            case 'Garantía activa': estatusClass = 'status-garantia'; estatusTexto = '🛡️ Garantía activa'; break;
+            default: estatusClass = 'status-cotizacion'; estatusTexto = proyecto.estatus;
+        }
+        
+        resultadoDiv.innerHTML = `
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-600 to-blue-500 px-6 py-4">
+                    <div class="flex justify-between items-center flex-wrap gap-2">
+                        <h3 class="text-white font-bold text-xl">${proyecto.proyecto_id}</h3>
+                        <span class="${estatusClass} px-3 py-1 rounded-full text-sm font-semibold">${estatusTexto}</span>
+                    </div>
+                </div>
+                <div class="p-6 border-b">
+                    <h4 class="font-bold text-gray-800 mb-3"><i class="fas fa-user-circle text-blue-600 mr-2"></i>Información del cliente</h4>
+                    <div class="grid md:grid-cols-2 gap-3 text-sm">
+                        <p><span class="font-semibold">Nombre:</span> ${proyecto.clientes?.nombre || 'No especificado'}</p>
+                        <p><span class="font-semibold">Teléfono:</span> ${proyecto.clientes?.telefono || 'No especificado'}</p>
+                        <p><span class="font-semibold">Email:</span> ${proyecto.clientes?.email || 'No especificado'}</p>
+                        <p><span class="font-semibold">Tipo de cliente:</span> ${tipoClienteMap[proyecto.clientes?.tipo_cliente] || proyecto.clientes?.tipo_cliente || 'No especificado'}</p>
+                        <p class="md:col-span-2"><span class="font-semibold">Dirección:</span> ${proyecto.clientes?.direccion || 'No especificada'}</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h4 class="font-bold text-gray-800 mb-3"><i class="fas fa-bolt text-yellow-500 mr-2"></i>Detalles del servicio</h4>
+                    <div class="grid md:grid-cols-2 gap-3 text-sm mb-3">
+                        <p><span class="font-semibold">Tipo de servicio:</span> ${tipoServicioMap[proyecto.tipo_servicio] || proyecto.tipo_servicio}</p>
+                        <p><span class="font-semibold">Fecha de solicitud:</span> ${new Date(proyecto.fecha_creacion).toLocaleString()}</p>
+                    </div>
+                    <p class="text-sm font-semibold">Descripción:</p>
+                    <p class="text-sm text-gray-600 mt-1 p-3 bg-gray-50 rounded-lg">${proyecto.descripcion || 'No especificada'}</p>
+                </div>
+            </div>
+        `;
+        
+        resultadoDiv.classList.remove('hidden');
+        resultadoDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        
+    } catch (error) {
+        console.error('Error:', error);
+        errorDiv.innerHTML = '<i class="fas fa-exclamation-triangle mr-2"></i> Error al buscar. Intenta de nuevo.';
+        errorDiv.classList.remove('hidden');
+        resultadoDiv.classList.add('hidden');
+    }
+    
+    return false;
+}
+</script>
+</body>
+</html>

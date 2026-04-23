@@ -1,0 +1,203 @@
+/* ==================== ESTILOS PERSONALIZADOS ==================== */
+
+/* FUENTES Y TIPOGRAFÍA */
+* {
+    font-family: 'Nunito Sans', 'Montserrat', sans-serif;
+}
+
+/* Hero gradient para el banner principal */
+.hero-gradient {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+}
+
+/* Efecto hover para las tarjetas */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Transiciones generales */
+.transition {
+    transition: all 0.3s ease;
+}
+
+/* Estilos para los enlaces del menú */
+.main-menu a {
+    transition: color 0.3s ease;
+}
+
+/* Estilos para los botones */
+.btn-primary {
+    transition: background-color 0.3s ease;
+}
+
+/* ESTILOS PERSONALIZADOS DEL NAVBAR */
+nav a {
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: #2563eb;
+}
+
+/* ANIMACIÓN SUAVE PARA SCROLL */
+html {
+    scroll-behavior: smooth;
+}
+
+/* EFECTO GLOW EN BOTONES */
+.btn-glow {
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+    box-shadow: 0 0 30px rgba(37, 99, 235, 0.6);
+    transform: translateY(-2px);
+}
+
+/* SEPARADORES Y DIVIDERS */
+.divider {
+    border-top: 2px solid #e5e7eb;
+}
+
+/* SOMBRAS PROFESIONALES */
+.shadow-premium {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* GRADIENTES PERSONALIZADOS */
+.gradient-blue {
+    background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+}
+
+.gradient-green {
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+}
+
+.gradient-purple {
+    background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+}
+
+/* ANIMACIONES */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.animate-slideInRight {
+    animation: slideInRight 0.6s ease forwards;
+}
+
+/* ESTILOS PARA ICONOS */
+.icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    transition: all 0.3s ease;
+}
+
+.icon-container:hover {
+    transform: scale(1.1);
+}
+
+/* BADGES Y ETIQUETAS */
+.badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.badge-primary {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-primary:hover {
+    background-color: #bfdbfe;
+}
+
+/* TARJETAS CON EFECTO 3D */
+.card-3d {
+    perspective: 1000px;
+    transition: transform 0.3s ease;
+}
+
+.card-3d:hover {
+    transform: rotateY(2px) rotateX(2px);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .hero-gradient h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-gradient p {
+        font-size: 1rem;
+    }
+
+    /* Reducir padding en móvil */
+    nav {
+        padding: 0.5rem 0;
+    }
+
+    /* Ajustar grid en móvil */
+    .grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Ocultar elementos en móvil si es necesario */
+    .hidden-mobile {
+        display: none !important;
+    }
+}
+
+@media (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 1.75rem !important;
+    }
+
+    h2 {
+        font-size: 1.5rem !important;
+    }
+
+    h3 {
+        font-size: 1.25rem !important;
+    }
+}

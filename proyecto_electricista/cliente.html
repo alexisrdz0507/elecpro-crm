@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de cliente ElecPro - Gestiona tus proyectos eléctricos">
+    <meta name="keywords" content="cliente, panel, proyectos, electricista">
+    <meta name="author" content="Rodriguez Chavarria Alexis">
+
+    <title>Panel Cliente | ElecPro - Instalaciones Eléctricas</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans&family=Montserrat&display=swap">
+
+    <!-- CSS PERSONALIZADO -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cliente.css">
+</head>
+
+<body class="bg-gray-50">
+
+<!-- ================= LOGIN CLIENTE ================= -->
+<div id="loginContainer" class="min-h-screen flex items-center justify-center py-12 px-4">
+    <div class="max-w-md w-full space-y-8">
+        <div class="text-center">
+            <div class="flex items-center justify-center space-x-2 mb-6">
+                <img src="img/logo.png" alt="ElecPro Logo" class="w-12 h-12">
+                <span class="font-bold text-2xl text-blue-600">ElecPro</span>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-900">Panel de Cliente</h2>
+            <p class="mt-2 text-sm text-gray-600">Ingresa tus credenciales para acceder</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            <form id="clienteLoginForm" onsubmit="return loginCliente(event)">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" id="clienteEmail" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition"
+                               placeholder="tu@email.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Contraseña</label>
+                        <input type="password" id="clientePassword" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition"
+                               placeholder="••••••••">
+                    </div>
+
+                    <div id="loginError" class="hidden p-3 bg-red-100 text-red-700 rounded-lg text-center text-sm">
+                        <i class="fas fa-exclamation-circle mr-2"></i>
+                        Email o contraseña incorrectos
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-700 transition">
+                        <i class="fas fa-sign-in-alt mr-2"></i> Iniciar Sesión
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-sm text-gray-600">
+                    ¿No tienes cuenta?
+                    <a href="cotizar.html" class="text-blue-600 font-semibold hover:text-blue-700">Solicita tu cotización</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= PANEL DE CLIENTE ================= -->
+<div id="clienteContainer" class="hidden min-h-screen bg-gray-50">
+
+    <!-- ================= NAVBAR CLIENTE ================= -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <a href="index.html" class="flex items-center space-x-2 hover:opacity-80 transition">
+                    <img src="img/logo.png" alt="ElecPro Logo" class="w-8 h-8">
+                    <span class="font-bold text-lg text-blue-600">ElecPro</span>
+                </a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-700">Bienvenido, <span id="clienteNombre" class="font-semibold"></span></span>
+                <a href="index.html" class="text-blue-600 hover:text-blue-700 transition">
+                    <i class="fas fa-home mr-1"></i> Inicio
+                </a>
+                <button onclick="cerrarSesionCliente()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition">
+                    <i class="fas fa-sign-out-alt mr-2"></i> Salir
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= CONTENIDO PRINCIPAL ================= -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="grid md:grid-cols-4 gap-6">
+
+            <!-- SIDEBAR -->
+            <div class="md:col-span-1">
+                <div class="bg-white rounded-xl shadow p-6">
+                    <h3 class="text-lg font-bold mb-4 text-gray-800">Mi Panel</h3>
+                    <ul class="space-y-2">
+                        <li>
+                            <button onclick="cambiarTabCliente('dashboard')" class="tab-btn w-full text-left px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition active">
+                                <i class="fas fa-tachometer-alt mr-2"></i> Dashboard
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="cambiarTabCliente('proyectos')" class="tab-btn w-full text-left px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition">
+                                <i class="fas fa-project-diagram mr-2"></i> Mis Proyectos
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="cambiarTabCliente('cotizaciones')" class="tab-btn w-full text-left px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition">
+                                <i class="fas fa-file-invoice-dollar mr-2"></i> Cotizaciones
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="cambiarTabCliente('perfil')" class="tab-btn w-full text-left px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition">
+                                <i class="fas fa-user mr-2"></i> Mi Perfil
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <div class="md:col-span-3">
+
+                <!-- DASHBOARD -->
+                <div id="tab-dashboard" class="tab-content">
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white rounded-xl shadow p-6 text-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-project-diagram text-blue-600 text-xl"></i>
+                            </div>
+                            <p class="text-2xl font-bold text-gray-800" id="totalProyectosCliente">0</p>
+                            <p class="text-gray-600">Proyectos activos</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow p-6 text-center">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                            </div>
+                            <p class="text-2xl font-bold text-gray-800" id="proyectosCompletados">0</p>
+                            <p class="text-gray-600">Completados</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow p-6 text-center">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-clock text-yellow-600 text-xl"></i>
+                            </div>
+                            <p class="text-2xl font-bold text-gray-800" id="proyectosPendientes">0</p>
+                            <p class="text-gray-600">En proceso</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow p-6">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Próximas actividades</h3>
+                        <div id="proximasActividades" class="space-y-3">
+                            <p class="text-gray-500 text-center py-4">No hay actividades programadas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROYECTOS -->
+                <div id="tab-proyectos" class="tab-content hidden">
+                    <div class="bg-white rounded-xl shadow p-6">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Mis Proyectos</h3>
+                        <div id="proyectosClienteTable" class="space-y-4">
+                            <p class="text-gray-500 text-center py-8">Cargando proyectos...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COTIZACIONES -->
+                <div id="tab-cotizaciones" class="tab-content hidden">
+                    <div class="bg-white rounded-xl shadow p-6">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Mis Cotizaciones</h3>
+                        <div id="cotizacionesClienteTable" class="space-y-4">
+                            <p class="text-gray-500 text-center py-8">Cargando cotizaciones...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERFIL -->
+                <div id="tab-perfil" class="tab-content hidden">
+                    <div class="bg-white rounded-xl shadow p-6">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Mi Perfil</h3>
+                        <form id="perfilForm" class="space-y-4">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+                                    <input type="text" id="perfilNombre" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                    <input type="email" id="perfilEmail" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Teléfono</label>
+                                    <input type="tel" id="perfilTelefono" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Dirección</label>
+                                    <input type="text" id="perfilDireccion" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                                </div>
+                            </div>
+                            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                                <i class="fas fa-save mr-2"></i> Guardar Cambios
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/cliente.js"></script>
+</body>
+</html>

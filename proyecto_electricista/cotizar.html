@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solicita cotización para instalaciones eléctricas profesionales">
+    <meta name="keywords" content="electricista, cotización, instalación eléctrica, presupuesto">
+    <meta name="author" content="Rodriguez Chavarria Alexis">
+
+    <title>Cotizar | ElecPro - Instalaciones Eléctricas</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans&family=Montserrat&display=swap">
+
+    <!-- CSS PERSONALIZADO -->
+    <link rel="stylesheet" href="css/cotizar.css">
+</head>
+
+<body class="bg-gray-50">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+
+        <div class="flex items-center space-x-2">
+            <img src="img/logo.png" alt="ElecPro Logo" class="w-10 h-10">
+            <span class="font-bold text-xl text-gray-800">ElecPro</span>
+        </div>
+
+        <div class="hidden md:flex space-x-8">
+            <a href="index.html" class="hover:text-blue-600 transition">Inicio</a>
+            <a href="servicios.html" class="hover:text-blue-600 transition">Servicios</a>
+            <a href="cotizar.html" class="text-blue-600 font-semibold transition">Cotizar</a>
+            <a href="seguimiento.html" class="hover:text-blue-600 transition">Seguimiento</a>
+            <a href="galeria.html" class="hover:text-blue-600 transition">Galería</a>
+            <a href="contacto.html" class="hover:text-blue-600 transition">Contacto</a>
+        </div>
+
+        <a href="cotizar.html" class="hidden md:block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">
+            Cotizar ahora
+        </a>
+
+        <button id="menuBtn" class="md:hidden text-gray-700 text-2xl">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-white px-4 pb-4">
+        <a href="index.html" class="block py-2 hover:text-blue-600">Inicio</a>
+        <a href="servicios.html" class="block py-2 hover:text-blue-600">Servicios</a>
+        <a href="cotizar.html" class="block py-2 text-blue-600 font-semibold">Cotizar</a>
+        <a href="seguimiento.html" class="block py-2 hover:text-blue-600">Seguimiento</a>
+        <a href="galeria.html" class="block py-2 hover:text-blue-600">Galería</a>
+        <a href="contacto.html" class="block py-2 hover:text-blue-600">Contacto</a>
+    </div>
+</nav>
+
+<!-- ================= HEADER ================= -->
+<section class="hero-gradient text-white">
+    <div class="container mx-auto px-4 py-16 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold mb-4">
+            Solicita tu cotización
+        </h1>
+        <p class="text-lg text-gray-200">
+            Completa el formulario y te contactaremos en menos de 24 horas
+        </p>
+    </div>
+</section>
+
+<!-- ================= FORMULARIO ================= -->
+<section class="py-12">
+    <div class="container mx-auto px-4 max-w-3xl">
+        <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+            <form id="cotizacionForm" onsubmit="return enviarCotizacion(event)">
+
+                <h2 class="text-xl font-bold mb-4 text-gray-800 border-b pb-2">
+                    <i class="fas fa-user-circle text-blue-600 mr-2"></i>
+                    Datos del cliente
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-semibold">Nombre completo *</label>
+                        <input type="text" id="nombre" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 transition"
+                            placeholder="Ej: Juan Pérez">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-semibold">Teléfono *</label>
+                        <input type="tel" id="telefono" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 transition"
+                            placeholder="Ej: 55 1234 5678">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-semibold">Email *</label>
+                        <input type="email" id="email" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 transition"
+                            placeholder="ejemplo@correo.com">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-semibold">Tipo de cliente *</label>
+                        <select id="tipoCliente" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 transition">
+                            <option value="">Selecciona...</option>
+                            <option value="hogar">🏠 Hogar / Casa particular</option>
+                            <option value="residencia">🏘️ Residencia / Fraccionamiento</option>
+                            <option value="empresa">🏢 Empresa / Local comercial</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-gray-700 mb-2 font-semibold">Dirección *</label>
+                        <input type="text" id="direccion" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 transition"
+                            placeholder="Calle, número, colonia, ciudad">
+                    </div>
+                </div>
+
+                <h2 class="text-xl font-bold mb-4 text-gray-800 border-b pb-2 mt-6">
+                    <i class="fas fa-bolt text-yellow-500 mr-2"></i>
+                    Detalles de la instalación
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-semibold">Tipo de servicio *</label>
+                        <select id="tipoServicio" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 transition">
+                            <option value="">Selecciona...</option>
+                            <option value="nueva">Instalación eléctrica nueva</option>
+                            <option value="ampliacion">Ampliación / Refuerzo</option>
+                            <option value="mantenimiento">Mantenimiento / Reparación</option>
+                            <option value="iluminacion">Iluminación LED / Interior</option>
+                            <option value="industrial">Instalación industrial / Comercial</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-semibold">¿Requieres materiales?</label>
+                        <select id="requiereMateriales"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 transition">
+                            <option value="si">Sí, que incluya materiales</option>
+                            <option value="no">No, yo proporciono los materiales</option>
+                            <option value="parcial">Parcialmente</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-gray-700 mb-2 font-semibold">Descripción del trabajo *</label>
+                        <textarea id="descripcion" rows="4" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 transition"
+                            placeholder="Describe detalladamente qué necesitas: ¿cuántos contactos, apagadores, lámparas? ¿Es una casa nueva? ¿Hay algún problema específico?"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-semibold">¿Tienes planos o croquis?</label>
+                        <div class="flex gap-4">
+                            <label class="flex items-center">
+                                <input type="radio" name="tienePlanos" value="si" class="mr-2"> Sí
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="tienePlanos" value="no" class="mr-2" checked> No
+                            </label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-semibold">¿Cómo nos conociste?</label>
+                        <select id="referencia"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 transition">
+                            <option value="">Selecciona...</option>
+                            <option value="google">Google / Internet</option>
+                            <option value="recomendacion">Recomendación</option>
+                            <option value="redes">Redes sociales</option>
+                            <option value="volante">Volante / Publicidad</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition mt-4">
+                    <i class="fas fa-paper-plane mr-2"></i> Enviar solicitud
+                </button>
+
+                <div id="mensajeExito" class="mt-4 p-3 bg-green-100 text-green-700 rounded-lg text-center hidden"></div>
+            </form>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mt-8 text-center">
+            <div class="p-4 card-hover bg-white rounded-xl shadow-md">
+                <i class="fas fa-clock text-blue-600 text-3xl mb-2"></i>
+                <p class="font-semibold">Respuesta en 24h</p>
+                <p class="text-sm text-gray-500">Te contactamos rápidamente</p>
+            </div>
+            <div class="p-4 card-hover bg-white rounded-xl shadow-md">
+                <i class="fas fa-file-signature text-blue-600 text-3xl mb-2"></i>
+                <p class="font-semibold">Cotización sin compromiso</p>
+                <p class="text-sm text-gray-500">Sin costo ni obligación</p>
+            </div>
+            <div class="p-4 card-hover bg-white rounded-xl shadow-md">
+                <i class="fas fa-shield-alt text-blue-600 text-3xl mb-2"></i>
+                <p class="font-semibold">Garantía por escrito</p>
+                <p class="text-sm text-gray-500">En todos nuestros trabajos</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-gray-800 text-white py-8 mt-12">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fas fa-bolt text-yellow-500 text-xl"></i>
+                    <span class="font-bold text-xl">ElecPro</span>
+                </div>
+                <p class="text-gray-400">
+                    Instalaciones eléctricas profesionales para hogares y empresas.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Contacto</h4>
+                <p class="text-gray-400"><i class="fas fa-phone mr-2"></i> (55) 1234-5678</p>
+                <p class="text-gray-400"><i class="fas fa-envelope mr-2"></i> contacto@elecpro.com</p>
+                <p class="text-gray-400"><i class="fas fa-map-marker-alt mr-2"></i> Ciudad de México</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Horario</h4>
+                <p class="text-gray-400">Lunes a Viernes: 8:00 - 18:00</p>
+                <p class="text-gray-400">Sábados: 9:00 - 14:00</p>
+                <p class="text-gray-400">Domingos: Emergencias</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-6 pt-6 text-center text-gray-400">
+            <p>&copy; 2026 ElecPro. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ==================== CONFIGURACIÓN DE SUPABASE ====================
+const SUPABASE_URL = 'https://rixxwwcpkpkpcaxfgxzoj.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_6Rjx27mkUBR4_oFTocRx7Q_oXqvWXbF';
+
+// ==================== MENÚ MÓVIL ====================
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+
+if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+}
+
+const mobileLinks = document.querySelectorAll('#mobileMenu a');
+mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        if (mobileMenu) {
+            mobileMenu.classList.add('hidden');
+        }
+    });
+});
+
+// ==================== FUNCIÓN PARA ENVIAR COTIZACIÓN ====================
+async function enviarCotizacion(event) {
+    event.preventDefault();
+    
+    let nombre = document.getElementById('nombre').value.trim();
+    let telefono = document.getElementById('telefono').value.trim();
+    let email = document.getElementById('email').value.trim();
+    let direccion = document.getElementById('direccion').value.trim();
+    let tipoCliente = document.getElementById('tipoCliente').value;
+    let tipoServicio = document.getElementById('tipoServicio').value;
+    let requiereMateriales = document.getElementById('requiereMateriales').value;
+    let descripcion = document.getElementById('descripcion').value.trim();
+    let tienePlanos = document.querySelector('input[name="tienePlanos"]:checked').value;
+    let referencia = document.getElementById('referencia').value;
+    
+    if (!nombre || !telefono || !email || !direccion || !tipoCliente || !tipoServicio || !descripcion) {
+        alert('❌ Por favor completa todos los campos obligatorios (*)');
+        return false;
+    }
+    
+    let fecha = new Date();
+    let idProyecto = 'ELEC-' + fecha.getFullYear() + 
+                    (fecha.getMonth() + 1).toString().padStart(2, '0') + 
+                    fecha.getDate().toString().padStart(2, '0') + '-' + 
+                    fecha.getTime().toString().slice(-6);
+    
+    let btnSubmit = document.querySelector('#cotizacionForm button[type="submit"]');
+    let textoOriginal = btnSubmit.innerHTML;
+    btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Enviando...';
+    btnSubmit.disabled = true;
+    
+    try {
+        const emailEncoded = encodeURIComponent(email);
+        const clienteSearch = await fetch(`${SUPABASE_URL}/rest/v1/clientes?email=eq.${emailEncoded}`, {
+            headers: {
+                'apikey': SUPABASE_KEY,
+                'Authorization': `Bearer ${SUPABASE_KEY}`
+            }
+        });
+        const clientesExistentes = await clienteSearch.json();
+        let clienteId;
+
+        if (clientesExistentes.length > 0) {
+            clienteId = clientesExistentes[0].id;
+        } else {
+            const clienteResponse = await fetch(`${SUPABASE_URL}/rest/v1/clientes`, {
+                method: 'POST',
+                headers: {
+                    'apikey': SUPABASE_KEY,
+                    'Authorization': `Bearer ${SUPABASE_KEY}`,
+                    'Content-Type': 'application/json',
+                    'Prefer': 'return=representation'
+                },
+                body: JSON.stringify({
+                    nombre: nombre,
+                    telefono: telefono,
+                    email: email,
+                    direccion: direccion,
+                    tipo_cliente: tipoCliente,
+                    referencia: referencia
+                })
+            });
+            const clienteData = await clienteResponse.json();
+            clienteId = clienteData[0].id;
+        }
+        
+        await fetch(`${SUPABASE_URL}/rest/v1/proyectos`, {
+            method: 'POST',
+            headers: {
+                'apikey': SUPABASE_KEY,
+                'Authorization': `Bearer ${SUPABASE_KEY}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                proyecto_id: idProyecto,
+                cliente_id: clienteId,
+                tipo_servicio: tipoServicio,
+                descripcion: descripcion,
+                requiere_materiales: requiereMateriales,
+                tiene_planos: tienePlanos,
+                referencia: referencia,
+                estatus: 'Cotización enviada',
+                fecha_creacion: fecha.toISOString()
+            })
+        });
+        
+        let mensajeDiv = document.getElementById('mensajeExito');
+        mensajeDiv.innerHTML = `
+            <i class="fas fa-check-circle mr-2"></i> 
+            ¡Solicitud enviada con éxito!<br>
+            Tu número de proyecto es: <strong>${idProyecto}</strong><br>
+            Te contactaremos en menos de 24 horas.
+        `;
+        mensajeDiv.classList.remove('hidden');
+        
+        document.getElementById('cotizacionForm').reset();
+        
+        setTimeout(() => {
+            mensajeDiv.classList.add('hidden');
+        }, 5000);
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+    } catch (error) {
+        console.error('Error:', error);
+        alert('❌ Error al enviar la solicitud. Intenta de nuevo.');
+    } finally {
+        btnSubmit.innerHTML = textoOriginal;
+        btnSubmit.disabled = false;
+    }
+    
+    return false;
+}
+</script>
+</body>
+</html>

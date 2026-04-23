@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Galería de trabajos realizados de instalaciones eléctricas profesionales">
+    <meta name="keywords" content="galería, trabajos eléctricos, instalaciones, electricista, fotos">
+    <meta name="author" content="Rodriguez Chavarria Alexis">
+
+    <title>Galería | ElecPro - Instalaciones Eléctricas</title>
+
+    <!-- ==================== FAVICON ==================== -->
+    <!-- 📌 DESCARGA: Coloca tu favicon (icono de la pestaña) en: img/favicon.ico -->
+    <!-- 📌 TAMAÑO RECOMENDADO: 32x32 o 64x64 píxeles -->
+    <!-- 📌 FORMATO: .ico o .png -->
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans&family=Montserrat&display=swap">
+
+    <!-- CSS PERSONALIZADO -->
+    <link rel="stylesheet" href="css/galeria.css">
+</head>
+
+<body class="bg-gray-50">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+
+        <!-- ==================== LOGO ==================== -->
+        <!-- 📌 DESCARGA: Logo de la empresa en: img/logo.png -->
+        <!-- 📌 TAMAÑO RECOMENDADO: 200x200 píxeles (se ajustará automáticamente) -->
+        <!-- 📌 FORMATO: .png (fondo transparente recomendado) -->
+        <div class="flex items-center space-x-2">
+            <img src="img/logo.png" alt="ElecPro Logo" class="w-10 h-10">
+            <span class="font-bold text-xl text-gray-800">ElecPro</span>
+        </div>
+
+        <!-- MENU DESKTOP -->
+        <div class="hidden md:flex space-x-8">
+            <a href="index.html" class="hover:text-blue-600 transition">Inicio</a>
+            <a href="servicios.html" class="hover:text-blue-600 transition">Servicios</a>
+            <a href="cotizar.html" class="hover:text-blue-600 transition">Cotizar</a>
+            <a href="seguimiento.html" class="hover:text-blue-600 transition">Seguimiento</a>
+            <a href="galeria.html" class="text-blue-600 font-semibold transition">Galería</a>
+            <a href="contacto.html" class="hover:text-blue-600 transition">Contacto</a>
+        </div>
+
+        <!-- BOTON COTIZAR -->
+        <a href="cotizar.html" class="hidden md:block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">
+            Cotizar ahora
+        </a>
+
+        <!-- MENU MOVIL -->
+        <button id="menuBtn" class="md:hidden text-gray-700 text-2xl">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- MENU MOVIL DESPLEGABLE -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white px-4 pb-4">
+        <a href="index.html" class="block py-2 hover:text-blue-600">Inicio</a>
+        <a href="servicios.html" class="block py-2 hover:text-blue-600">Servicios</a>
+        <a href="cotizar.html" class="block py-2 hover:text-blue-600">Cotizar</a>
+        <a href="seguimiento.html" class="block py-2 hover:text-blue-600">Seguimiento</a>
+        <a href="galeria.html" class="block py-2 text-blue-600 font-semibold">Galería</a>
+        <a href="contacto.html" class="block py-2 hover:text-blue-600">Contacto</a>
+    </div>
+</nav>
+
+<!-- ================= HEADER ================= -->
+<section class="hero-gradient text-white">
+    <div class="container mx-auto px-4 py-16 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold mb-4">
+            Nuestros Trabajos
+        </h1>
+        <p class="text-lg text-gray-200">
+            Conoce algunos de los proyectos que hemos realizado
+        </p>
+    </div>
+</section>
+
+<!-- ================= FILTROS ================= -->
+<section class="py-8 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="flex justify-center gap-3 flex-wrap">
+            <button onclick="filtrarGaleria('todos')" data-filter="todos" 
+                    class="filter-btn active bg-blue-600 text-white px-5 py-2 rounded-full transition">
+                Todos
+            </button>
+            <button onclick="filtrarGaleria('residencial')" data-filter="residencial" 
+                    class="filter-btn bg-gray-200 text-gray-700 px-5 py-2 rounded-full transition hover:bg-gray-300">
+                Residencial
+            </button>
+            <button onclick="filtrarGaleria('comercial')" data-filter="comercial" 
+                    class="filter-btn bg-gray-200 text-gray-700 px-5 py-2 rounded-full transition hover:bg-gray-300">
+                Comercial
+            </button>
+            <button onclick="filtrarGaleria('mantenimiento')" data-filter="mantenimiento" 
+                    class="filter-btn bg-gray-200 text-gray-700 px-5 py-2 rounded-full transition hover:bg-gray-300">
+                Mantenimiento
+            </button>
+            <button onclick="filtrarGaleria('iluminacion')" data-filter="iluminacion" 
+                    class="filter-btn bg-gray-200 text-gray-700 px-5 py-2 rounded-full transition hover:bg-gray-300">
+                Iluminación
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= GALERÍA DE TRABAJOS ================= -->
+<section class="py-12">
+    <div class="container mx-auto px-4">
+        <div id="galleryGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div class="gallery-item" data-categoria="residencial" onclick="abrirModal('img/servicio-residencial.jpg', 'Instalación Residencial', 'Instalación eléctrica para domicilio con cableado nuevo y tableros modernos')">
+                <img src="img/servicio-residencial.jpg" alt="Instalación Residencial" onerror="this.src='https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=600&h=400&fit=crop'">
+                <div class="gallery-overlay">
+                    <h3>Instalación Residencial</h3>
+                    <p>Cableado y tableros para vivienda</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-categoria="mantenimiento" onclick="abrirModal('img/servicio-mantenimiento.jpg', 'Mantenimiento Eléctrico', 'Mantenimiento preventivo y reparación de fallas en instalaciones existentes')">
+                <img src="img/servicio-mantenimiento.jpg" alt="Mantenimiento Eléctrico" onerror="this.src='https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&h=400&fit=crop'">
+                <div class="gallery-overlay">
+                    <h3>Mantenimiento Eléctrico</h3>
+                    <p>Revisión y reparación de sistemas eléctricos</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-categoria="comercial" onclick="abrirModal('img/servicio-comercial.jpg', 'Instalación Comercial', 'Proyecto comercial con cableado estructurado y centros de carga')">
+                <img src="img/servicio-comercial.jpg" alt="Instalación Comercial" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop'">
+                <div class="gallery-overlay">
+                    <h3>Instalación Comercial</h3>
+                    <p>Locales y oficinas con distribución eléctrica profesional</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-categoria="iluminacion" onclick="abrirModal('img/servicio-iluminacion.jpg', 'Iluminación LED', 'Diseño e instalación de iluminación LED para espacios residenciales y comerciales')">
+                <img src="img/servicio-iluminacion.jpg" alt="Iluminación LED" onerror="this.src='https://images.unsplash.com/photo-1562408590-e32931084e23?w=600&h=400&fit=crop'">
+                <div class="gallery-overlay">
+                    <h3>Iluminación LED</h3>
+                    <p>Ambientes con iluminación eficiente y moderna</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-categoria="comercial" onclick="abrirModal('img/servicio-centro-carga.jpg', 'Centro de Carga', 'Instalación y etiquetado de centro de carga para sistemas eléctricos seguros')">
+                <img src="img/servicio-centro-carga.jpg" alt="Centro de Carga" onerror="this.src='https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&h=400&fit=crop'">
+                <div class="gallery-overlay">
+                    <h3>Centro de Carga</h3>
+                    <p>Tableros eléctricos con protección y organización</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-categoria="comercial" onclick="abrirModal('img/servicio-ups.jpg', 'Sistema de Respaldo', 'Instalación de UPS y respaldo para equipos críticos')">
+                <img src="img/servicio-ups.jpg" alt="Sistema de Respaldo" onerror="this.src='https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&h=400&fit=crop'">
+                <div class="gallery-overlay">
+                    <h3>Sistema de Respaldo</h3>
+                    <p>UPS y respaldo para continuidad eléctrica</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= MODAL PARA VER IMAGEN AMPLIADA ================= -->
+<div id="modal" class="modal" onclick="cerrarModal()">
+    <span class="close-modal" onclick="cerrarModal()">&times;</span>
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <img id="modalImg" src="" alt="Imagen ampliada">
+        <div id="modalCaption" class="modal-caption"></div>
+    </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-gray-800 text-white py-8 mt-12">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fas fa-bolt text-yellow-500 text-xl"></i>
+                    <span class="font-bold text-xl">ElecPro</span>
+                </div>
+                <p class="text-gray-400">
+                    Instalaciones eléctricas profesionales para hogares y empresas.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Contacto</h4>
+                <p class="text-gray-400"><i class="fas fa-phone mr-2"></i> (55) 1234-5678</p>
+                <p class="text-gray-400"><i class="fas fa-envelope mr-2"></i> contacto@elecpro.com</p>
+                <p class="text-gray-400"><i class="fas fa-map-marker-alt mr-2"></i> Ciudad de México</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Horario</h4>
+                <p class="text-gray-400">Lunes a Viernes: 8:00 - 18:00</p>
+                <p class="text-gray-400">Sábados: 9:00 - 14:00</p>
+                <p class="text-gray-400">Domingos: Emergencias</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-6 pt-6 text-center text-gray-400">
+            <p>&copy; 2026 ElecPro. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script src="js/galeria.js"></script>
+</body>
+</html>

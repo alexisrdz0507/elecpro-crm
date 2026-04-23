@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contacta a ElecPro para instalaciones eléctricas profesionales">
+    <meta name="keywords" content="contacto, electricista, instalaciones eléctricas, teléfono, dirección">
+    <meta name="author" content="Rodriguez Chavarria Alexis">
+
+    <title>Contacto | ElecPro - Instalaciones Eléctricas</title>
+
+    <!-- ==================== FAVICON ==================== -->
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans&family=Montserrat&display=swap">
+
+    <!-- CSS PERSONALIZADO -->
+    <link rel="stylesheet" href="css/contacto.css">
+</head>
+
+<body class="bg-gray-50">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+
+        <div class="flex items-center space-x-2">
+            <img src="img/logo.png" alt="ElecPro Logo" class="w-10 h-10">
+            <span class="font-bold text-xl text-gray-800">ElecPro</span>
+        </div>
+
+        <div class="hidden md:flex space-x-8">
+            <a href="index.html" class="hover:text-blue-600 transition">Inicio</a>
+            <a href="servicios.html" class="hover:text-blue-600 transition">Servicios</a>
+            <a href="cotizar.html" class="hover:text-blue-600 transition">Cotizar</a>
+            <a href="seguimiento.html" class="hover:text-blue-600 transition">Seguimiento</a>
+            <a href="galeria.html" class="hover:text-blue-600 transition">Galería</a>
+            <a href="contacto.html" class="text-blue-600 font-semibold transition">Contacto</a>
+        </div>
+
+        <a href="cotizar.html" class="hidden md:block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">
+            Cotizar ahora
+        </a>
+
+        <button id="menuBtn" class="md:hidden text-gray-700 text-2xl">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-white px-4 pb-4">
+        <a href="index.html" class="block py-2 hover:text-blue-600">Inicio</a>
+        <a href="servicios.html" class="block py-2 hover:text-blue-600">Servicios</a>
+        <a href="cotizar.html" class="block py-2 hover:text-blue-600">Cotizar</a>
+        <a href="seguimiento.html" class="block py-2 hover:text-blue-600">Seguimiento</a>
+        <a href="galeria.html" class="block py-2 hover:text-blue-600">Galería</a>
+        <a href="contacto.html" class="block py-2 text-blue-600 font-semibold">Contacto</a>
+    </div>
+</nav>
+
+<!-- ================= HEADER CON COLOR VERDE ================= -->
+<section class="text-white" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); min-height: 300px; display: flex; align-items: center;">
+    <div class="container mx-auto px-4 py-16 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold mb-4">
+            Contáctanos
+        </h1>
+        <p class="text-lg text-gray-200">
+            Estamos aquí para ayudarte con tus proyectos eléctricos
+        </p>
+    </div>
+</section>
+
+<!-- ================= SECCIÓN DE CONTACTO ================= -->
+<section class="py-12">
+    <div class="container mx-auto px-4 max-w-6xl">
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <!-- ================= FORMULARIO DE CONTACTO ================= -->
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-envelope text-blue-600 mr-2"></i>
+                    Envíanos un mensaje
+                </h2>
+                <p class="text-gray-600 mb-6">
+                    Completa el formulario y te responderemos en menos de 24 horas
+                </p>
+
+                <form id="contactoForm" onsubmit="return enviarMensaje(event)">
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">Nombre completo *</label>
+                            <input type="text" id="nombre" required
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 transition"
+                                placeholder="Ej: Juan Pérez">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">Email *</label>
+                            <input type="email" id="email" required
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 transition"
+                                placeholder="ejemplo@correo.com">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">Teléfono</label>
+                            <input type="tel" id="telefono"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 transition"
+                                placeholder="Ej: 55 1234 5678">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-semibold">Asunto *</label>
+                            <input type="text" id="asunto" required
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 transition"
+                                placeholder="Ej: Cotización, Duda, Consulta">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2 font-semibold">Mensaje *</label>
+                        <textarea id="mensaje" rows="5" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 transition"
+                            placeholder="Escribe tu mensaje aquí..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                        <i class="fas fa-paper-plane mr-2"></i> Enviar mensaje
+                    </button>
+
+                    <div id="mensajeExito" class="mt-4 p-3 bg-green-100 text-green-700 rounded-lg text-center hidden"></div>
+                </form>
+            </div>
+
+            <!-- ================= INFORMACIÓN DE CONTACTO ================= -->
+            <div>
+                <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-phone-alt text-blue-600 mr-2"></i>
+                        Información de contacto
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 transition">
+                            <i class="fas fa-phone text-blue-600 text-xl mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-gray-800">Teléfono</p>
+                                <p class="text-gray-600">(55) 1234-5678</p>
+                                <p class="text-gray-500 text-sm">Lunes a Viernes de 8:00 a 18:00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 transition">
+                            <i class="fab fa-whatsapp text-green-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-gray-800">WhatsApp</p>
+                                <p class="text-gray-600">(55) 1234-5678</p>
+                                <p class="text-gray-500 text-sm">Respuesta rápida en horario laboral</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 transition">
+                            <i class="fas fa-envelope text-red-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-gray-800">Email</p>
+                                <p class="text-gray-600">contacto@elecpro.com</p>
+                                <p class="text-gray-500 text-sm">ventas@elecpro.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 transition">
+                            <i class="fas fa-map-marker-alt text-red-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-gray-800">Dirección</p>
+                                <p class="text-gray-600">Av. Insurgentes Sur 1234</p>
+                                <p class="text-gray-600">Colonia Del Valle, Ciudad de México</p>
+                                <p class="text-gray-500 text-sm">C.P. 03100</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-clock text-blue-600 mr-2"></i>
+                        Horario de atención
+                    </h2>
+                    
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-2 border-b border-gray-100">
+                            <span class="font-semibold text-gray-700">Lunes a Viernes</span>
+                            <span class="text-gray-600">8:00 - 18:00</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2 border-b border-gray-100">
+                            <span class="font-semibold text-gray-700">Sábados</span>
+                            <span class="text-gray-600">9:00 - 14:00</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2">
+                            <span class="font-semibold text-gray-700">Domingos</span>
+                            <span class="text-gray-600">Emergencias</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 p-3 bg-yellow-50 rounded-lg">
+                        <p class="text-sm text-yellow-800">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            Atención a emergencias las 24 horas los 7 días de la semana
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= REDES SOCIALES ================= -->
+<section class="py-12 bg-gray-100">
+    <div class="container mx-auto px-4 text-center">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Síguenos en redes sociales</h2>
+        <p class="text-gray-600 mb-8">Conoce nuestros proyectos y promociones</p>
+        
+        <div class="flex justify-center gap-6">
+            <a href="#" class="social-icon bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl hover:bg-blue-700 transition">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-icon bg-pink-600 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl hover:bg-pink-700 transition">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-icon bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl hover:bg-green-600 transition">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="#" class="social-icon bg-black text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl hover:bg-gray-800 transition">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="#" class="social-icon bg-red-600 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl hover:bg-red-700 transition">
+                <i class="fab fa-youtube"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= MAPA ================= -->
+<section class="py-12">
+    <div class="container mx-auto px-4 max-w-6xl">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Nuestra ubicación</h2>
+        
+        <div class="map-container bg-gray-200 rounded-xl shadow-lg overflow-hidden">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.67823456789!2d-99.1623456789!3d19.4123456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff3456789abc%3A0x123456789abcdef!2sAv.%20Insurgentes%20Sur%201234%2C%20Del%20Valle%2C%20Ciudad%20de%20México!5e0!3m2!1ses!2smx!4v1234567890123!5m2!1ses!2smx" 
+                width="100%" 
+                height="350" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        
+        <div class="text-center mt-4">
+            <p class="text-gray-500 text-sm">
+                <i class="fas fa-map-marker-alt text-red-500 mr-1"></i>
+                Av. Insurgentes Sur 1234, Colonia Del Valle, Ciudad de México
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-gray-800 text-white py-8 mt-12">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fas fa-bolt text-yellow-500 text-xl"></i>
+                    <span class="font-bold text-xl">ElecPro</span>
+                </div>
+                <p class="text-gray-400">
+                    Instalaciones eléctricas profesionales para hogares y empresas.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Contacto</h4>
+                <p class="text-gray-400"><i class="fas fa-phone mr-2"></i> (55) 1234-5678</p>
+                <p class="text-gray-400"><i class="fas fa-envelope mr-2"></i> contacto@elecpro.com</p>
+                <p class="text-gray-400"><i class="fas fa-map-marker-alt mr-2"></i> Ciudad de México</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Horario</h4>
+                <p class="text-gray-400">Lunes a Viernes: 8:00 - 18:00</p>
+                <p class="text-gray-400">Sábados: 9:00 - 14:00</p>
+                <p class="text-gray-400">Domingos: Emergencias</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-6 pt-6 text-center text-gray-400">
+            <p>&copy; 2026 ElecPro. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ================= JAVASCRIPT CON SUPABASE ================= -->
+<script>
+// ==================== CONFIGURACIÓN DE SUPABASE ====================
+const SUPABASE_URL = 'https://rixxwwcpkpkpcaxfgxzoj.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_6Rjx27mkUBR4_oFTocRx7Q_oXqvWXbF';
+
+// ==================== MENÚ MÓVIL ====================
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+
+if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+}
+
+const mobileLinks = document.querySelectorAll('#mobileMenu a');
+mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        if (mobileMenu) {
+            mobileMenu.classList.add('hidden');
+        }
+    });
+});
+
+// ==================== FUNCIÓN PARA ENVIAR MENSAJE ====================
+async function enviarMensaje(event) {
+    event.preventDefault();
+    
+    let nombre = document.getElementById('nombre').value;
+    let email = document.getElementById('email').value;
+    let telefono = document.getElementById('telefono').value;
+    let asunto = document.getElementById('asunto').value;
+    let mensaje = document.getElementById('mensaje').value;
+    
+    if (!nombre || !email || !asunto || !mensaje) {
+        alert('❌ Por favor completa todos los campos obligatorios (*)');
+        return false;
+    }
+    
+    let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        alert('❌ Por favor ingresa un correo electrónico válido');
+        return false;
+    }
+    
+    let btnSubmit = document.querySelector('#contactoForm button[type="submit"]');
+    let textoOriginal = btnSubmit.innerHTML;
+    btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Enviando...';
+    btnSubmit.disabled = true;
+    
+    try {
+        await fetch(`${SUPABASE_URL}/rest/v1/mensajes_contacto`, {
+            method: 'POST',
+            headers: {
+                'apikey': SUPABASE_KEY,
+                'Authorization': `Bearer ${SUPABASE_KEY}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                nombre: nombre,
+                email: email,
+                telefono: telefono,
+                asunto: asunto,
+                mensaje: mensaje,
+                leido: false,
+                fecha_envio: new Date().toISOString()
+            })
+        });
+        
+        let mensajeDiv = document.getElementById('mensajeExito');
+        mensajeDiv.innerHTML = `
+            <i class="fas fa-check-circle mr-2"></i> 
+            ¡Mensaje enviado con éxito!<br>
+            Te contactaremos en menos de 24 horas.
+        `;
+        mensajeDiv.classList.remove('hidden');
+        
+        document.getElementById('contactoForm').reset();
+        
+        setTimeout(() => {
+            mensajeDiv.classList.add('hidden');
+        }, 5000);
+        
+    } catch (error) {
+        console.error('Error:', error);
+        alert('❌ Error al enviar el mensaje. Intenta de nuevo.');
+    } finally {
+        btnSubmit.innerHTML = textoOriginal;
+        btnSubmit.disabled = false;
+    }
+    
+    return false;
+}
+</script>
+</body>
+</html>

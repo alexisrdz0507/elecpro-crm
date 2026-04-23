@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Instalaciones eléctricas profesionales para casas, residencias y empresas">
+    <meta name="keywords" content="electricista, instalaciones eléctricas, mantenimiento eléctrico, cotización eléctrica">
+    <meta name="author" content="Rodriguez Chavarria Alexis">
+
+    <title>ElecPro | Instalaciones Eléctricas Profesionales</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans&family=Montserrat&display=swap">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-gray-50">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+
+        <!-- LOGO CON IMAGEN -->
+        <div class="flex items-center space-x-2 hover:opacity-80 transition">
+            <img src="img/logo.png" alt="ElecPro Logo" class="w-10 h-10">
+            <span class="font-bold text-xl text-blue-600">ElecPro</span>
+        </div>
+
+        <!-- MENU DESKTOP -->
+        <div class="hidden md:flex space-x-8 font-medium">
+            <a href="index.html" class="text-blue-600 hover:text-blue-700 transition border-b-2 border-blue-600">Inicio</a>
+            <a href="servicios.html" class="text-gray-700 hover:text-blue-600 transition">Servicios</a>
+            <a href="galeria.html" class="text-gray-700 hover:text-blue-600 transition">Galería</a>
+            <a href="contacto.html" class="text-gray-700 hover:text-blue-600 transition">Contacto</a>
+            <a href="seguimiento.html" class="text-gray-700 hover:text-blue-600 transition">Seguimiento</a>
+        </div>
+
+        <!-- BOTONES DE ACCIÓN -->
+        <div class="hidden md:flex space-x-3">
+            <a href="cliente.html" class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition font-semibold shadow-md">
+                <i class="fas fa-user mr-2"></i> Cliente
+            </a>
+            <a href="admin.html" class="bg-gray-600 text-white px-4 py-2 rounded-full hover:bg-gray-700 transition font-semibold shadow-md">
+                <i class="fas fa-lock mr-2"></i> Admin
+            </a>
+            <a href="cotizar.html" class="bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition font-semibold shadow-md">
+                Cotizar ahora
+            </a>
+        </div>
+
+        <!-- MENU MÓVIL HAMBURGUESA -->
+        <button id="menuBtn" class="md:hidden text-2xl text-gray-700">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- MENU MÓVIL -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+        <div class="container mx-auto px-4 py-4 space-y-3">
+            <a href="index.html" class="block text-blue-600 font-semibold">Inicio</a>
+            <a href="servicios.html" class="block text-gray-700 hover:text-blue-600">Servicios</a>
+            <a href="galeria.html" class="block text-gray-700 hover:text-blue-600">Galería</a>
+            <a href="contacto.html" class="block text-gray-700 hover:text-blue-600">Contacto</a>
+            <a href="seguimiento.html" class="block text-gray-700 hover:text-blue-600">Seguimiento</a>
+            <div class="border-t pt-3 space-y-2">
+                <a href="cliente.html" class="block bg-green-600 text-white px-4 py-2 rounded-full text-center font-semibold">Cliente</a>
+                <a href="admin.html" class="block bg-gray-600 text-white px-4 py-2 rounded-full text-center font-semibold">Admin</a>
+                <a href="cotizar.html" class="block bg-blue-600 text-white px-4 py-2 rounded-full text-center font-semibold">Cotizar ahora</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="bg-gradient-to-br from-blue-700 via-blue-600 to-blue-800 text-white py-32 relative overflow-hidden">
+    <!-- DECORACIÓN DE FONDO -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-500 rounded-full opacity-10 blur-3xl -mr-48 -mt-48"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-400 rounded-full opacity-10 blur-3xl -ml-48 -mb-48"></div>
+
+    <div class="container mx-auto px-4 grid md:grid-cols-2 items-center gap-12 relative z-10">
+        <div class="space-y-6">
+            <div class="inline-block bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-semibold">
+                ⚡ Servicios certificados y profesionales
+            </div>
+
+            <h1 class="text-5xl md:text-6xl font-bold leading-tight">
+                Instalaciones Eléctricas
+                <span class="text-yellow-300">Seguras</span>
+            </h1>
+
+            <p class="text-xl text-blue-100">
+                Más de 10 años de experiencia instalando sistemas eléctricos profesionales para casas, empresas y comercios. Garantía y certificación en todos nuestros trabajos.
+            </p>
+
+            <div class="flex flex-wrap gap-4 pt-4">
+                <a href="cotizar.html" class="bg-yellow-400 text-gray-900 px-8 py-4 rounded-lg font-bold hover:bg-yellow-300 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    <i class="fas fa-bolt mr-2"></i> Solicitar cotización
+                </a>
+                <a href="servicios.html" class="border-2 border-white text-white px-8 py-4 rounded-lg font-bold hover:bg-white hover:text-blue-700 transition">
+                    <i class="fas fa-arrow-right mr-2"></i> Ver servicios
+                </a>
+            </div>
+
+            <!-- STATS -->
+            <div class="grid grid-cols-3 gap-4 pt-8 border-t border-blue-400">
+                <div>
+                    <p class="text-3xl font-bold">500+</p>
+                    <p class="text-blue-100">Proyectos completados</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold">10+</p>
+                    <p class="text-blue-100">Años de experiencia</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold">100%</p>
+                    <p class="text-blue-100">Satisfacción</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- IMAGEN HERO -->
+        <div class="hidden md:block relative">
+            <div class="absolute inset-0 bg-gradient-to-br from-yellow-300 to-transparent opacity-20 rounded-2xl"></div>
+            <img src="img/electricista-hero.jpg" alt="Electricista profesional" 
+                 class="rounded-2xl shadow-2xl w-full h-full object-cover">
+        </div>
+    </div>
+</section>
+
+<!-- ================= SECCIÓN DE CARACTERÍSTICAS ================= -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">¿Por qué elegirnos?</h2>
+            <p class="text-xl text-gray-600">Somos tu mejor opción para instalaciones eléctricas profesionales</p>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-8">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-check-circle text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Certificados</h3>
+                <p class="text-gray-600">Técnicos certificados y con experiencia verificada en el sector.</p>
+            </div>
+
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-shield-alt text-green-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Garantía</h3>
+                <p class="text-gray-600">Todos nuestros trabajos incluyen garantía de 2 años incluida.</p>
+            </div>
+
+            <div class="text-center">
+                <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-clock text-yellow-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Puntualidad</h3>
+                <p class="text-gray-600">Llegamos a tiempo y cumplimos con los plazos acordados.</p>
+            </div>
+
+            <div class="text-center">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-headset text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Soporte 24/7</h3>
+                <p class="text-gray-600">Disponibles para emergencias y consultas en cualquier momento.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SERVICIOS ================= -->
+<section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">Nuestros Servicios</h2>
+            <p class="text-xl text-gray-600">Soluciones eléctricas integrales para todos tus necesidades</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <!-- SERVICIO 1 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2 duration-300">
+                <div class="h-48 bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                    <i class="fas fa-home text-white text-6xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-gray-800">Instalaciones Residenciales</h3>
+                    <p class="text-gray-600 mb-4">
+                        Casas, departamentos y residencias. Instalación de circuitos, tomacorrientes, interruptores y sistemas de iluminación profesionales.
+                    </p>
+                    <ul class="text-sm text-gray-600 space-y-2 mb-4">
+                        <li><i class="fas fa-check text-green-600 mr-2"></i> Reformas eléctricas</li>
+                        <li><i class="fas fa-check text-green-600 mr-2"></i> Nuevas instalaciones</li>
+                        <li><i class="fas fa-check text-green-600 mr-2"></i> Ampliaciones de circuitos</li>
+                    </ul>
+                    <a href="cotizar.html?tipo=residencial" class="text-blue-600 font-bold hover:text-blue-700">Cotizar <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+
+            <!-- SERVICIO 2 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2 duration-300">
+                <div class="h-48 bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center">
+                    <i class="fas fa-building text-white text-6xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-gray-800">Instalaciones Comerciales</h3>
+                    <p class="text-gray-600 mb-4">
+                        Oficinas, locales, naves industriales y comercios. Sistemas de distribución de energía de alto rendimiento.
+                    </p>
+                    <ul class="text-sm text-gray-600 space-y-2 mb-4">
+                        <li><i class="fas fa-check text-green-600 mr-2"></i> Centros de carga</li>
+                        <li><i class="fas fa-check text-green-600 mr-2"></i> Sistemas trifásicos</li>
+                        <li><i class="fas fa-check text-green-600 mr-2"></i> Protecciones eléctricas</li>
+                    </ul>
+                    <a href="cotizar.html?tipo=comercial" class="text-blue-600 font-bold hover:text-blue-700">Cotizar <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+
+            <!-- SERVICIO 3 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2 duration-300">
+                <div class="h-48 bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center">
+                    <i class="fas fa-tools text-white text-6xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-gray-800">Mantenimiento</h3>
+                    <p class="text-gray-600 mb-4">
+                        Reparación, diagnóstico y mantenimiento preventivo de sistemas eléctricos. Solución de fallas y emergencias.
+                    </p>
+                    <ul class="text-sm text-gray-600 space-y-2 mb-4">
+                        <li><i class="fas fa-check text-green-600 mr-2"></i> Reparaciones de fallas</li>
+                        <li><i class="fas fa-check text-green-600 mr-2"></i> Mantenimiento preventivo</li>
+                        <li><i class="fas fa-check text-green-600 mr-2"></i> Emergencias 24/7</li>
+                    </ul>
+                    <a href="cotizar.html?tipo=mantenimiento" class="text-blue-600 font-bold hover:text-blue-700">Cotizar <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= LLAMADA A LA ACCIÓN ================= -->
+<section class="py-16 bg-gradient-to-r from-blue-600 to-blue-700 text-white">
+    <div class="container mx-auto px-4">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">¿Necesitas una cotización?</h2>
+            <p class="text-xl mb-8 text-blue-100">
+                Contacta con nosotros hoy y obtén una cotización sin compromiso en menos de 24 horas.
+            </p>
+            <a href="cotizar.html" class="inline-block bg-yellow-400 text-gray-900 px-8 py-4 rounded-lg font-bold hover:bg-yellow-300 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                <i class="fas fa-bolt mr-2"></i> Solicitar cotización ahora
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= TESTIMONIOS ================= -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">Lo que dicen nuestros clientes</h2>
+            <p class="text-xl text-gray-600">Más de 500 clientes satisfechos confían en nosotros</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- TESTIMONIO 1 -->
+            <div class="bg-gray-50 rounded-2xl p-6 border-l-4 border-blue-600">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    "Excelente servicio, los técnicos fueron muy profesionales y puntuales. Mi casa quedó perfectamente instalada. ¡Recomendado!"
+                </p>
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                        JM
+                    </div>
+                    <div>
+                        <p class="font-bold text-gray-800">Juan Méndez</p>
+                        <p class="text-sm text-gray-600">Cliente residencial</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TESTIMONIO 2 -->
+            <div class="bg-gray-50 rounded-2xl p-6 border-l-4 border-green-600">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    "Realizaron la instalación en nuestro local comercial sin pausas en nuestras operaciones. Muy profesionales."
+                </p>
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                        CR
+                    </div>
+                    <div>
+                        <p class="font-bold text-gray-800">Carlos Rodríguez</p>
+                        <p class="text-sm text-gray-600">Gerente comercial</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TESTIMONIO 3 -->
+            <div class="bg-gray-50 rounded-2xl p-6 border-l-4 border-purple-600">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    "Rápidos, eficientes y con precios competitivos. Ya hemos contratado varias veces con excelentes resultados."
+                </p>
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                        ML
+                    </div>
+                    <div>
+                        <p class="font-bold text-gray-800">María López</p>
+                        <p class="text-sm text-gray-600">Empresaria</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTACTO RÁPIDO ================= -->
+<section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">¡Contáctanos hoy!</h2>
+                <p class="text-xl text-gray-600">Múltiples canales disponibles para tu comodidad</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- TELÉFONO -->
+                <a href="tel:+34xxxxxxxxx" class="bg-white rounded-2xl p-8 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-phone text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Llamar</h3>
+                    <p class="text-gray-600">+34 XXX XXX XXX</p>
+                    <p class="text-sm text-gray-500 mt-2">Disponibles 24/7</p>
+                </a>
+
+                <!-- EMAIL -->
+                <a href="mailto:info@elecpro.com" class="bg-white rounded-2xl p-8 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-envelope text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Email</h3>
+                    <p class="text-gray-600">info@elecpro.com</p>
+                    <p class="text-sm text-gray-500 mt-2">Respuesta en 24 horas</p>
+                </a>
+
+                <!-- UBICACIÓN -->
+                <a href="#contacto" class="bg-white rounded-2xl p-8 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marker-alt text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Visítanos</h3>
+                    <p class="text-gray-600">Calle Principal, 123</p>
+                    <p class="text-sm text-gray-500 mt-2">Ubicación central</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+            <!-- COLUMNA 1 - EMPRESA -->
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <img src="img/logo.png" alt="ElecPro" class="w-8 h-8">
+                    <span class="font-bold text-xl text-blue-400">ElecPro</span>
+                </div>
+                <p class="text-gray-400 text-sm">
+                    Instalaciones eléctricas profesionales certificadas con más de 10 años de experiencia.
+                </p>
+                <div class="flex space-x-4 mt-4">
+                    <a href="#" class="text-gray-400 hover:text-blue-400"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- COLUMNA 2 - SERVICIOS -->
+            <div>
+                <h4 class="font-bold text-white mb-4">Servicios</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="servicios.html" class="hover:text-blue-400">Residencial</a></li>
+                    <li><a href="servicios.html" class="hover:text-blue-400">Comercial</a></li>
+                    <li><a href="servicios.html" class="hover:text-blue-400">Industrial</a></li>
+                    <li><a href="servicios.html" class="hover:text-blue-400">Mantenimiento</a></li>
+                    <li><a href="servicios.html" class="hover:text-blue-400">Emergencias</a></li>
+                </ul>
+            </div>
+
+            <!-- COLUMNA 3 - LINKS -->
+            <div>
+                <h4 class="font-bold text-white mb-4">Empresa</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="index.html" class="hover:text-blue-400">Inicio</a></li>
+                    <li><a href="galeria.html" class="hover:text-blue-400">Galería</a></li>
+                    <li><a href="cotizar.html" class="hover:text-blue-400">Cotizar</a></li>
+                    <li><a href="seguimiento.html" class="hover:text-blue-400">Seguimiento</a></li>
+                    <li><a href="contacto.html" class="hover:text-blue-400">Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- COLUMNA 4 - CONTACTO -->
+            <div>
+                <h4 class="font-bold text-white mb-4">Contacto</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li class="flex items-start">
+                        <i class="fas fa-phone text-blue-400 mr-2 mt-1"></i>
+                        <span>+34 XXX XXX XXX</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-envelope text-blue-400 mr-2 mt-1"></i>
+                        <span>info@elecpro.com</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-map-marker-alt text-blue-400 mr-2 mt-1"></i>
+                        <span>Calle Principal, 123<br>Ciudad, País</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SEPARADOR -->
+        <div class="border-t border-gray-800 pt-8">
+            <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-400">
+                <p>&copy; 2026 ElecPro. Todos los derechos reservados.</p>
+                <div class="md:text-right space-x-6">
+                    <a href="#" class="hover:text-blue-400">Privacidad</a>
+                    <a href="#" class="hover:text-blue-400">Términos</a>
+                    <a href="#" class="hover:text-blue-400">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
